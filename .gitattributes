@@ -1,0 +1,9 @@
+# 统一换行：源码用 LF；.bat 必须 CRLF 否则 cmd 解析可能出问题
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 二进制
+*.png binary
+*.ico binary
+*.exe binary

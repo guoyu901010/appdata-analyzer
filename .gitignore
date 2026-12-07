@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 运行时产物（程序会把设置写在程序目录下）
+settings.ini
+*.log
+
+# 构建产物：用 build_exe.bat / build_onedir.bat 重新生成；
+# 对外发布时建议作为 Release 附件，而不是提交进仓库
+dist/
+dist_onedir/
+build/
+build_onedir/
+*.spec
+
+# 工具缓存
+.ruff_cache/
+.pytest_cache/
+
+# 开发期的手工备份快照，不入库
+_backup_*/
+
+# 编辑器
+.vscode/
+.idea/
