@@ -26,7 +26,7 @@
 
 - **项目**：本地 Windows 工具“AppData 空间分析器”。只读分析 `%APPDATA%`（或任意目录）的空间占用，找出“空间大户”。Python + PySide6，10 个平级模块共 2,968 行，除 PySide6 外没有别的依赖。
 - **状态**：用户原始需求（9 条功能 + 技术要求）全部实现。五个可重复运行的验证脚本共 18 + 59 + 10 + 23 + 10 项检查，全部通过。**没有进行中的半成品**，也没有改了一半的代码。
-- **位置**：`appdata_analyzer/`（产品）、`handoff/`（验证脚本，不属于产品）、本文件。工作区**不是 git 仓库**（没有版本历史，改坏了没有回退手段——大改动前先备份一份）。`_backup_2026-12-05_before-fixes/` 是下午小修之前的完整副本，确认这一轮改动没问题后可以删。
+- **位置**：`appdata_analyzer/`（产品）、`handoff/`（验证脚本，不属于产品）、本文件。**2026-12-07 起工作区已经是 git 仓库**，远端是私有仓库 https://github.com/guoyu901010/appdata-analyzer（分支 `main`、标签 `v1.0.0`）。`_backup_2026-12-05_before-fixes/` 是下午小修之前的完整副本，**已被 .gitignore 排除、没有入库**，确认无误后可以删。
 - **运行**：`cd appdata_analyzer && python main.py`，或双击 `run.bat`。
 - **验证**：`python handoff/verify_scan.py`、`python handoff/verify_gui.py`、`python handoff/verify_entry.py`、`python handoff/verify_features.py`、`python handoff/verify_theme.py`，都应输出 `0 项失败`、退出码 0。
 - **用户**：中文交流，消息很短（“继续”）。要求按“资深 Windows 桌面开发工程师”的标准做事：选型先讲理由、代码可直接运行、中文注释、只读不删。交付之后用户没有对界面或功能提出过修改意见，下一条消息就是要求写交接文档。下午新会话接手，用户看过“下一步建议”后说“开始”，做了下面这一批小修。
@@ -65,6 +65,9 @@
 
 ```
 af1b412d-d520-45bc-bdee-68a91ab3d45e/
+├─ .gitignore                    排除构建产物 / 缓存 / settings.ini / _backup_*
+├─ .gitattributes                LF 归一（.bat 保持 CRLF）
+├─ README.md                     仓库首页（面向 GitHub 的说明）
 ├─ HANDOFF.md                    本文件
 ├─ REVIEW_HANDOFF.md             交给另一个 agent 的审核任务说明（审核下午的小修，只报告问题、不改代码）
 ├─ _backup_2026-12-05_before-fixes/  2026-12-05 下午小修之前的完整副本（产品 + 验证脚本 + 本文件的旧版，可删）
@@ -406,6 +409,7 @@ F5 开始扫描 · Esc 停止 · Ctrl+O 选择目录 · Ctrl+C 复制路径（�
 - **2026-12-05**：用户手工验证了“打开所在文件夹”和“在资源管理器中定位”，真实资源管理器弹窗正常。
 - **2026-12-05 傍晚（功能这一轮）**：没有安装任何软件（PyInstaller 6.22.3 原本就在环境里），没有改系统设置、ACL 或注册表。新建了 `appdata_analyzer/icon.ico`、`version_info.txt`、`build_exe.bat`、`README.md`、`handoff/verify_features.py`；重建了 `appdata_analyzer/dist/AppDataAnalyzer.exe`（两次：加图标 / 版本信息后一次，改完工具栏布局后又一次）。构建中间目录 `appdata_analyzer/build/`、exe 旁的测试 `settings.ini` 都已删除。
 - **2026-12-05 傍晚**：`verify_features.py` 早期的命令行探针没有把导出目录钉住，误在 `C:\Users\guoyu\Documents` 写了一个 `scan_me_目录汇总_*.csv`，已当场删除；现在的探针会把导出目录写到 `%TEMP%` 下的夹具目录里并在结束时清理。
+- **2026-12-07**：把工作区变成 git 仓库并推到 GitHub 私有仓库 https://github.com/guoyu901010/appdata-analyzer（分支 main + 标签 v1.0.0）。没有安装任何软件（git 本来就有）、没有改全局 git 配置、没有改系统设置；token 取自系统凭据管理器，未写入任何文件。
 - **2026-12-06 傍晚（命令行导出这一轮）**：没有安装任何软件，没有改系统设置、ACL 或注册表。改了 `main.py` / `mainwindow.py`（`--export-path` + 批处理退出语义）、新增 `build_onedir.bat`，重建了 `dist_onedir/`（约 90 MB，含全部依赖文件）。两个 build 中间目录和测试产物都已删除。
 
 ## 12. 新会话开场建议与协作约定
@@ -425,6 +429,25 @@ F5 开始扫描 · Esc 停止 · Ctrl+O 选择目录 · Ctrl+C 复制路径（�
 - 2026-12-05 傍晚：用户反馈“AppData 60 多 G 只扫出 10 G”后，确认把默认扫描目录从 `%APPDATA%` 改为整个 AppData（改动了原始需求①的“默认 %APPDATA%”，是用户同意的）；同时把硬链接阈值做成可调。
 - 第 10 节里的“请用户手动验证”“写 `README.md`”“打包成 exe”已经向用户建议过，但用户还没有说继续；做之前先问。
 - 2026-12-05 下午：用户要求按固定模板写一份交接文档，拿到别的 agent 上继续。那份文档是 `REVIEW_HANDOFF.md`，任务是**审核**这一轮小修，只报告问题、不改代码。它里面的检查数（18 / 47 / 10）和文件清单是写下时的状态，之后改了代码要同步更新。
+
+## 13. git 与 GitHub（2026-12-07 加入）
+
+- **仓库**：https://github.com/guoyu901010/appdata-analyzer —— **私有**仓库，默认分支 `main`，首个标签 `v1.0.0`。
+- **提交内容**：产品源码（`appdata_analyzer/`）、验证脚本（`handoff/`）、本文件、`REVIEW_HANDOFF.md`、仓库首页 `README.md`、`.gitignore`、`.gitattributes`、截图、图标、打包脚本。共 29 个文件、约 440 KB。
+- **不入库**（`.gitignore` 已排除）：`dist/`、`dist_onedir/`（打包产物）、`build*/\`、`__pycache__/`、`settings.ini`（运行时产物）、`_backup_*/\\`（旧的手工快照）。
+- **为什么不入库 exe**：onefile 35 MB、onedir 91 MB，每次构建都变，放进 git 会让仓库迅速膨胀；要分发就用 GitHub Release 附件。
+- **提交身份**：仓库内局部设置 `user.name=guoyu901010`、`user.email=guoyu901010@users.noreply.github.com`（没有改全局 git 配置）。
+- **凭据**：用的是本机 Windows 凭据管理器里已有的 GitHub 凭据（`credential.helper=manager`，系统级配置），token 没有写进 `.git/config`、没有出现在任何提交或文档里。
+- **日常命令**：
+
+  ```bat
+  git status                     :: 看改了什么
+  git add -A && git commit -m "说明"
+  git push                       :: origin/main
+  ```
+
+- **换行**：源码在库里存 LF；`.gitattributes` 让 `.bat` 检出时保持 CRLF（cmd 对裸 LF 的批处理容错差）。
+- **隐私提醒**：本文件和 `REVIEW_HANDOFF.md` 里带着这台机器的路径（`C:\Users\guoyu\...`）、系统版本、以及开发过程中对 ACL / 注册表的触碰记录。仓库现在是私有的，问题不大；**如果以后要改成公开仓库，先把这些内容脱敏**（至少把用户名换成占位符、删掉第 11 节）。
 
 ---
 
