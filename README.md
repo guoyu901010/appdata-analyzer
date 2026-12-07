@@ -19,7 +19,11 @@
 - 跟随系统深色 / 浅色主题，运行中切换也会刷新
 - 可选：硬链接去重（阈值可调）、按磁盘占用统计（`GetCompressedFileSizeW`，实验性）
 
-## 快速开始
+## 下载即用
+
+不想装 Python：到 [Releases](https://github.com/guoyu901010/appdata-analyzer/releases) 下载 `AppDataAnalyzer.exe`，放到任意可写目录双击运行即可（单文件，无需安装）。同页附 `SHA256SUMS.txt` 可校验。
+
+## 从源码运行
 
 要求 Windows 10+、Python 3.10+。
 

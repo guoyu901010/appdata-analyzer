@@ -410,6 +410,7 @@ F5 开始扫描 · Esc 停止 · Ctrl+O 选择目录 · Ctrl+C 复制路径（�
 - **2026-12-05 傍晚（功能这一轮）**：没有安装任何软件（PyInstaller 6.22.3 原本就在环境里），没有改系统设置、ACL 或注册表。新建了 `appdata_analyzer/icon.ico`、`version_info.txt`、`build_exe.bat`、`README.md`、`handoff/verify_features.py`；重建了 `appdata_analyzer/dist/AppDataAnalyzer.exe`（两次：加图标 / 版本信息后一次，改完工具栏布局后又一次）。构建中间目录 `appdata_analyzer/build/`、exe 旁的测试 `settings.ini` 都已删除。
 - **2026-12-05 傍晚**：`verify_features.py` 早期的命令行探针没有把导出目录钉住，误在 `C:\Users\guoyu\Documents` 写了一个 `scan_me_目录汇总_*.csv`，已当场删除；现在的探针会把导出目录写到 `%TEMP%` 下的夹具目录里并在结束时清理。
 - **2026-12-07**：把工作区变成 git 仓库并推到 GitHub 私有仓库 https://github.com/guoyu901010/appdata-analyzer（分支 main + 标签 v1.0.0）。没有安装任何软件（git 本来就有）、没有改全局 git 配置、没有改系统设置；token 取自系统凭据管理器，未写入任何文件。
+- **2026-12-07**：在同一仓库建了 Release `v1.0.0`，上传 onefile exe（37 MB）和 `SHA256SUMS.txt`；GitHub 返回的资产 `digest` 与本地 SHA256 一致。仓库本体仍然不含任何二进制（`dist/` 等仍在 `.gitignore` 里）。
 - **2026-12-06 傍晚（命令行导出这一轮）**：没有安装任何软件，没有改系统设置、ACL 或注册表。改了 `main.py` / `mainwindow.py`（`--export-path` + 批处理退出语义）、新增 `build_onedir.bat`，重建了 `dist_onedir/`（约 90 MB，含全部依赖文件）。两个 build 中间目录和测试产物都已删除。
 
 ## 12. 新会话开场建议与协作约定
@@ -433,6 +434,13 @@ F5 开始扫描 · Esc 停止 · Ctrl+O 选择目录 · Ctrl+C 复制路径（�
 ## 13. git 与 GitHub（2026-12-07 加入）
 
 - **仓库**：https://github.com/guoyu901010/appdata-analyzer —— **私有**仓库，默认分支 `main`，首个标签 `v1.0.0`。
+- **Release**：https://github.com/guoyu901010/appdata-analyzer/releases/tag/v1.0.0 —— 已发布（非草稿、非预发布），附件两个：
+  | 附件 | 大小 | 说明 |
+  |---|---|---|
+  | `AppDataAnalyzer.exe` | 37,102,103 B | onefile 打包版，双击即用，无需 Python |
+  | `SHA256SUMS.txt` | 86 B | `7ddc19f1…f2d25d  AppDataAnalyzer.exe` |
+  上传后核对了 GitHub 侧返回的 `digest`（服务端对已存字节算的 SHA256），与本地构建逐位一致，说明上传无损。
+- **发新版本怎么做**：改 `APP_VERSION` 和 `version_info.txt` → 重建 exe → `git tag -a v1.0.1 -m "..."` → `git push origin v1.0.1` → 用 Releases API 建 release 并上传 exe + 新的 `SHA256SUMS.txt`。
 - **提交内容**：产品源码（`appdata_analyzer/`）、验证脚本（`handoff/`）、本文件、`REVIEW_HANDOFF.md`、仓库首页 `README.md`、`.gitignore`、`.gitattributes`、截图、图标、打包脚本。共 29 个文件、约 440 KB。
 - **不入库**（`.gitignore` 已排除）：`dist/`、`dist_onedir/`（打包产物）、`build*/\`、`__pycache__/`、`settings.ini`（运行时产物）、`_backup_*/\\`（旧的手工快照）。
 - **为什么不入库 exe**：onefile 35 MB、onedir 91 MB，每次构建都变，放进 git 会让仓库迅速膨胀；要分发就用 GitHub Release 附件。
